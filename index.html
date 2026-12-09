@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minz Tools · 設計工具庫</title>
-<meta name="description" content="Minz 做設計時順手做的小工具：點陣圖樣、沿邊排字。免費，打開瀏覽器就能用。">
+<meta name="description" content="Minz 做設計時順手寫的小工具：點陣圖樣、沿邊排字、瑞士網格。免費，打開網頁就能用。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -83,7 +83,8 @@ h1 .zh em { font-style: normal; color: var(--blue); }
 }
 .tools-head h2 { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 24px; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 24px; }
+@media (max-width: 1100px) { .tools { grid-template-columns: 1fr 1fr; } }
 
 .tool {
   position: relative; display: flex; flex-direction: column;
@@ -110,8 +111,8 @@ h1 .zh em { font-style: normal; color: var(--blue); }
   font-size: 13px; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums;
   grid-row: span 3; padding-top: 6px;
 }
-.name { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-.name small { font-family: 'Noto Sans TC', sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .02em; margin-left: 8px; }
+.name { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.name small { display: block; font-family: 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; margin-top: 6px; }
 .arrow {
   grid-row: span 3; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--ink);
   display: grid; place-items: center; font-size: 18px; transition: background .25s, color .25s, transform .35s;
@@ -172,13 +173,13 @@ footer a:hover { color: var(--blue); }
       <h1 class="rise d3">Small tools<br>for makers.<span class="zh">設計<em>工具庫</em></span></h1>
     </div>
     <div class="hero-side rise d4">
-      <p>我做設計時順手做的小工具。免費，打開瀏覽器就能用，不用註冊、不用安裝。</p>
-      <p>每一支都可以匯出 SVG 帶回 Illustrator 繼續改。作品自動存在你的瀏覽器裡，不會上傳。</p>
-      <div class="count"><div><b>02</b>支工具</div><div><b>SVG</b>可編輯匯出</div><div><b>0</b>需要註冊</div></div>
+      <p>我做設計時順手寫的小工具。免費，打開網頁就能用，不用註冊。</p>
+      <p>做好的東西都能匯出 SVG，丟回 Illustrator 繼續改。做到一半關掉也沒關係，進度存在你自己的瀏覽器裡，不會傳到別的地方。</p>
+      <div class="count"><div><b>03</b>支工具</div><div><b>SVG</b>都能匯出</div></div>
     </div>
   </section>
 
-  <div class="tools-head rise d4"><h2>Tools</h2><span>點卡片開始用</span></div>
+  <div class="tools-head rise d4"><h2>Tools</h2><span>點卡片直接開</span></div>
 
   <section class="tools">
     <a class="tool rise d5" href="https://minz1209.github.io/Pattern_Tool/">
@@ -187,7 +188,7 @@ footer a:hover { color: var(--blue); }
         <span class="num">01</span>
         <div class="name">Pattern Tool<small>點陣圖樣生成器</small></div>
         <span class="arrow">→</span>
-        <p class="desc">畫形狀、打字、丟圖片，自動轉成整齊的點陣圖樣。點的形狀、大小、間距都能調。</p>
+        <p class="desc">畫個形狀或打幾個字，就會變成整齊的點陣。點可以換成星星或愛心，大小和間距自己調。</p>
         <div class="tags"><span>鋼筆工具</span><span>文字點陣</span><span>圖片剪影</span><span>PNG 4x／SVG</span></div>
       </div>
     </a>
@@ -198,20 +199,31 @@ footer a:hover { color: var(--blue); }
         <span class="num">02</span>
         <div class="name">Edge Type<small>沿邊排字工具</small></div>
         <span class="arrow">→</span>
-        <p class="desc">隨機生成或自己畫一個色塊，讓文字貼著邊緣遊走，轉角跟著折過去。適合活動海報主視覺。</p>
+        <p class="desc">按一下隨機出一個色塊，或自己畫。文字會貼著邊走，遇到轉角就折過去，主要是做活動海報用的。</p>
         <div class="tags"><span>隨機形狀</span><span>路徑文字</span><span>中英混排</span><span>SVG 可改字</span></div>
       </div>
     </a>
 
+    <a class="tool rise d6" href="https://minz1209.github.io/Grid_Generator/">
+      <div class="preview"><svg id="pv-grid" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="try">滑過去看看</span></div>
+      <div class="info">
+        <span class="num">03</span>
+        <div class="name">Grid Generator<small>瑞士網格海報產生器</small></div>
+        <span class="arrow">→</span>
+        <p class="desc">填好標題、日期和內文，在八種瑞士風格的版型之間切換。欄數和邊距隨時可以改。</p>
+        <div class="tags"><span>8 種版型</span><span>隨機排版</span><span>基線網格</span><span>SVG 匯出</span></div>
+      </div>
+    </a>
+
     <div class="next rise d6">
-      <div><b>03</b>下一支工具製作中</div>
+      <div><b>04</b>下一支還在做</div>
       <div class="dots"><i></i><i></i><i></i></div>
     </div>
   </section>
 
   <footer>
     <span>© 2026 Minz Studio · 千慈</span>
-    <span>有想要的工具？<a href="https://itsminz.com" target="_blank" rel="noopener">來信告訴我</a></span>
+    <span>想要什麼工具？<a href="https://itsminz.com" target="_blank" rel="noopener">到 itsminz.com 跟我說</a></span>
   </footer>
 </div>
 
@@ -318,6 +330,70 @@ footer a:hover { color: var(--blue); }
     requestAnimationFrame(frame);
   }
   document.fonts.ready.then(() => { setup(); requestAnimationFrame(frame); });
+})();
+
+// ─── 03 Grid Generator 預覽：欄數一直換，標題和內文跟著吸附到新的欄位 ───
+(() => {
+  const svg = document.getElementById('pv-grid');
+  const card = svg.closest('.tool');
+  const NS = 'http://www.w3.org/2000/svg';
+  const PX = 130, PY = 22, PW = 140, PH = 256, M = 10, G = 3;   // A4 直式小海報
+  svg.innerHTML = `<rect width="400" height="300" fill="#ece6de"/>
+    <rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="#fff" stroke="#0a1a2b" stroke-opacity=".08"/>
+    <g id="g-cols"></g><g id="g-blocks"></g>`;
+  const colsG = svg.querySelector('#g-cols'), blocksG = svg.querySelector('#g-blocks');
+  const mk = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  // 版面方案：欄數、標題跨幾欄從哪欄開始、內文怎麼分
+  const plans = [
+    { n: 6,  title: [0, 6], ty: .08, rows: 3, body: [[0, 2], [2, 2], [4, 2]], by: .62 },
+    { n: 8,  title: [2, 6], ty: .30, rows: 2, body: [[0, 2], [2, 3], [5, 3]], by: .70 },
+    { n: 12, title: [0, 9], ty: .58, rows: 3, body: [[0, 4], [4, 4], [8, 4]], by: .10 },
+    { n: 4,  title: [1, 3], ty: .12, rows: 4, body: [[0, 1], [1, 3]],         by: .66 },
+  ];
+  let idx = 0, from = null, to = null, t0 = 0, dur = 900, hold = 2200;
+  function geom(p) {
+    const cw = (PW - M * 2 - G * (p.n - 1)) / p.n;
+    const X = c => PX + M + c * (cw + G), Wd = k => k * cw + (k - 1) * G;
+    const rects = [];
+    const th = 15;
+    for (let r = 0; r < p.rows; r++) rects.push({ x: X(p.title[0]), y: PY + PH * p.ty + r * (th + 3), w: Wd(p.title[1]) * (r === p.rows - 1 ? .6 : 1), h: th, dark: 1 });
+    rects.push({ x: X(p.title[0]), y: PY + PH * p.ty + p.rows * (th + 3) + 4, w: Wd(p.title[1]), h: 1.5, dark: 1 });
+    p.body.forEach(([c, k]) => { for (let l = 0; l < 6; l++) rects.push({ x: X(c), y: PY + PH * p.by + l * 6, w: Wd(k) * (l === 5 ? .55 : 1), h: 2.4, dark: 0 }); });
+    const cols = []; for (let c = 0; c < 12; c++) cols.push(c < p.n ? { x: X(c), w: cw, o: 1 } : { x: PX + PW - M, w: 0, o: 0 });
+    return { rects, cols };
+  }
+  // 方塊數量不同時補成一樣多，才有東西可以補間
+  function pad(a, b) { while (a.length < b.length) a.push({ ...a[a.length - 1], w: 0 }); }
+  const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const lerp = (a, b, u) => a + (b - a) * u;
+
+  let cur = geom(plans[0]);
+  function draw(g) {
+    colsG.innerHTML = ''; blocksG.innerHTML = '';
+    g.cols.forEach(c => colsG.appendChild(mk('rect', { x: c.x, y: PY + M, width: Math.max(0, c.w), height: PH - M * 2, fill: '#1b52dd', 'fill-opacity': .07 * c.o })));
+    g.rects.forEach(r => r.w > .5 && blocksG.appendChild(mk('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: r.dark ? '#0a1a2b' : '#5f6b78', 'fill-opacity': r.dark ? 1 : .7 })));
+  }
+  function next() {
+    idx = (idx + 1) % plans.length;
+    from = cur; to = geom(plans[idx]);
+    pad(from.rects, to.rects); pad(to.rects, from.rects);
+    t0 = performance.now();
+  }
+  let last = performance.now();
+  card.addEventListener('mouseenter', () => { hold = 700; if (!from) { next(); } });
+  card.addEventListener('mouseleave', () => hold = 2200);
+  function frame(now) {
+    if (from) {
+      const u = Math.min(1, (now - t0) / dur), e = ease(u);
+      const mix = (A, B) => A.map((a, i) => { const b = B[i]; const o = {}; for (const k in a) o[k] = typeof a[k] === 'number' ? lerp(a[k], b[k], e) : b[k]; return o; });
+      cur = { rects: mix(from.rects, to.rects), cols: mix(from.cols, to.cols) };
+      draw(cur);
+      if (u >= 1) { cur = to; from = null; last = now; }
+    } else if (now - last > hold) next();
+    requestAnimationFrame(frame);
+  }
+  draw(cur); requestAnimationFrame(frame);
 })();
 </script>
 </body>
