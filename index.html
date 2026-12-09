@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、瑞士網格</title>
-<meta name="description" content="Minz（千慈）做設計時寫的三個瀏覽器小工具：點陣圖樣、沿邊排字、瑞士網格海報。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、瑞士網格、文字堆疊</title>
+<meta name="description" content="Minz（千慈）做設計時寫的四個瀏覽器小工具：點陣圖樣、沿邊排字、瑞士網格海報、文字框堆疊。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -197,7 +197,7 @@ a { color: inherit; }
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">做海報、排版時用得到的三個小工具</h1>
+        <h1 id="intro-title">做海報、排版時用得到的四個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
         <p class="lead">都在瀏覽器裡跑，打開網址就能用，做完匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
@@ -258,15 +258,30 @@ a { color: inherit; }
           <figure class="preview" data-preview="grid" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool is-upcoming">
+        <li class="tool">
           <p class="tool-index" aria-hidden="true">04</p>
+          <article class="tool-body" aria-labelledby="t5">
+            <h3 id="t5"><a href="https://minz1209.github.io/Type_Pile/">Type Pile</a></h3>
+            <span class="zh">文字框堆疊</span>
+            <p>把一句話拆成一個個文字框，讓它們掉下來疊在一起，也可以拖到想要的位置釘住。另外可以切成直排錯落，或讓相碰的框融成一塊。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>活動主視覺、社群貼文、Reels 開頭的動態字</dd></div>
+              <div><dt>匯出</dt><dd>PNG（1、2 倍）、SVG、影片（MP4 或 WebM，看瀏覽器）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Type_Pile/">開啟 Type Pile <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="pile" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool is-upcoming">
+          <p class="tool-index" aria-hidden="true">05</p>
           <article class="tool-body" aria-labelledby="t4">
             <h3 id="t4">下一支還在做</h3>
             <span class="zh">尚未開放</span>
             <p>做好會放在這裡。如果你有常做、但沒有順手工具的排版工作，可以到 itsminz.com 跟我說。</p>
             <p style="margin-top:var(--space-3)"><button class="btn" type="button" disabled>尚未開放</button></p>
           </article>
-          <div class="preview" aria-hidden="true">04</div>
+          <div class="preview" aria-hidden="true">05</div>
         </li>
       </ol>
     </section>
@@ -419,6 +434,44 @@ const PREVIEWS = {
       }
     };
   },
+};
+
+// 04 文字堆疊：膠囊一個個掉下來疊好，停一下再重來
+PREVIEWS.pile = function (fig) {
+  const svg = fig.querySelector('svg');
+  const H = 46, FLOOR = 276;
+  const P = [
+    { t: 'TYPE',  w: 150, x: 112, y: FLOOR - H / 2,           a: -3,  c: '#0a1a2b' },
+    { t: 'PILE',  w: 120, x: 270, y: FLOOR - H / 2,           a: 4,   c: '#1b52dd' },
+    { t: 'FALL',  w: 104, x: 122, y: FLOOR - H * 1.5 - 2,     a: 9,   c: '#1b52dd' },
+    { t: '堆疊',  w: 104, x: 226, y: FLOOR - H * 1.5 - 4,     a: -7,  c: '#ffffff' },
+    { t: 'WORDS', w: 124, x: 318, y: FLOOR - H * 1.5 + 2,     a: 15,  c: '#0a1a2b' },
+    { t: 'DOWN',  w: 136, x: 196, y: FLOOR - H * 2.5 - 6,     a: -5,  c: '#0a1a2b' },
+  ];
+  svg.innerHTML = `<rect width="400" height="300" fill="#f7f4f0"/>` + P.map((p, i) =>
+    `<g data-i="${i}"><rect x="${-p.w / 2}" y="${-H / 2}" width="${p.w}" height="${H}" rx="${H / 2}" fill="${p.c}" stroke="#0a1a2b" stroke-width="${p.c === '#ffffff' ? 1.5 : 0}"/>` +
+    `<text y="8" text-anchor="middle" font-family="'Archivo','Noto Sans TC',sans-serif" font-weight="700" font-size="22" fill="${p.c === '#ffffff' ? '#0a1a2b' : '#ffffff'}">${p.t}</text></g>`).join('');
+  const gs = [...svg.querySelectorAll('g')];
+  // 落地時小彈一下
+  const bounce = u => { const n = 7.5625, d = 2.75; if (u < 1 / d) return n * u * u; if (u < 2 / d) return n * (u -= 1.5 / d) * u + .75; if (u < 2.5 / d) return n * (u -= 2.25 / d) * u + .9375; return n * (u -= 2.625 / d) * u + .984375; };
+  let speed = 1, t0 = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8);
+  row.addEventListener('pointerleave', () => speed = 1);
+  let clock = 0, lastT = null;
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 6;               // 0–3.6 秒落下，之後停住，5.4 秒淡出
+    const fade = cyc > 5.4 ? 1 - (cyc - 5.4) / 0.6 : 1;
+    gs.forEach((g, i) => {
+      const p = P[i], u = Math.min(1, Math.max(0, (cyc - i * 0.45) / 0.9));
+      const y = -40 + (p.y + 40) * bounce(u);
+      const a = p.a + (1 - u) * (i % 2 ? 40 : -40);
+      g.setAttribute('transform', `translate(${p.x} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+      g.setAttribute('opacity', (u > 0 ? fade : 0).toFixed(2));
+    });
+  };
 };
 
 function startPreviews() {
