@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷</title>
-<meta name="description" content="Minz（千慈）做設計時寫的四個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子</title>
+<meta name="description" content="Minz（千慈）做設計時寫的五個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -197,7 +197,7 @@ a { color: inherit; }
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">做海報、排版時用得到的四個小工具</h1>
+        <h1 id="intro-title">做海報、排版時用得到的五個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
         <p class="lead">都在瀏覽器裡跑，打開網址就能用。做完可以存 PNG，或匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
@@ -274,15 +274,30 @@ a { color: inherit; }
           <figure class="preview" data-preview="brush" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool is-upcoming">
+        <li class="tool">
           <p class="tool-index" aria-hidden="true">05</p>
+          <article class="tool-body" aria-labelledby="t7">
+            <h3 id="t7"><a href="https://minz1209.github.io/Smear_Grid/">Smear Grid</a></h3>
+            <span class="zh">拖影格子</span>
+            <p>上傳白底或去背的圖，沿著主體切出大小不一的格子，有些格子把一排像素拉長成拖影，再標上詞和編號。格子可以重洗，也可以一格格改方向、切開或拖邊。框線和文字都能關掉。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>展覽、活動主視覺，有實驗感的社群圖、拖影長出來的短影片</dd></div>
+              <div><dt>匯出</dt><dd>PNG（1、2 倍，可透明背景）、影片（MP4 或 WebM，看瀏覽器）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Smear_Grid/">開啟 Smear Grid <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="smear" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool is-upcoming">
+          <p class="tool-index" aria-hidden="true">06</p>
           <article class="tool-body" aria-labelledby="t4">
             <h3 id="t4">下一支還在做</h3>
             <span class="zh">尚未開放</span>
             <p>做好會放在這裡。如果你有常做、但沒有順手工具的排版工作，可以到 itsminz.com 跟我說。</p>
             <p style="margin-top:var(--space-3)"><button class="btn" type="button" disabled>尚未開放</button></p>
           </article>
-          <div class="preview" aria-hidden="true">05</div>
+          <div class="preview" aria-hidden="true">06</div>
         </li>
       </ol>
     </section>
@@ -459,6 +474,48 @@ PREVIEWS.brush = function (fig) {
       c.drawImage(tile, x * W - s / 2, y * H - s / 2, s, s);
     }
     c.filter = 'none'; c.globalAlpha = 1;
+  };
+};
+
+// 05 拖影格子：漸層三角形切成格子，拖影一格格拉出來
+PREVIEWS.smear = function (fig) {
+  const cv = fig.querySelector('canvas'), c = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  size(); addEventListener('resize', size);
+  // 來源圖：一座橘色的山（邏輯座標 0–1）
+  const img = document.createElement('canvas'); img.width = img.height = 240;
+  const ix = img.getContext('2d'), g = ix.createLinearGradient(0, 0, 240, 240);
+  g.addColorStop(0, '#f08c2e'); g.addColorStop(.55, '#c2410c'); g.addColorStop(1, '#3b1d0e');
+  ix.fillStyle = g; ix.beginPath(); ix.moveTo(120, 18); ix.lineTo(222, 222); ix.lineTo(18, 222); ix.fill();
+  ix.fillStyle = '#1b52dd'; ix.beginPath(); ix.arc(150, 150, 30, 0, 7); ix.fill();
+  // 格子：[x, y, w, h, 方向]，單位是 1/8
+  const G = [[2,0,2,2,'d'],[4,0,1,1,0],[1,2,2,1,0],[3,2,2,2,'r'],[5,2,1,2,0],[0,4,2,2,'d'],[2,4,1,1,0],[2,5,2,1,'r'],[4,4,2,2,0],[6,4,2,1,'d'],[6,5,1,1,0],[7,5,1,1,'r'],[1,6,3,2,0],[4,6,2,1,'r'],[4,7,2,1,0],[6,6,2,2,'d']];
+  let speed = 1, clock = 0, lastT = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8);
+  row.addEventListener('pointerleave', () => speed = 1);
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 5;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#f7f4f0'; c.fillRect(0, 0, W, H);
+    const S = Math.min(W, H) * 0.84, ox = (W - S) / 2, oy = (H - S) / 2, u = S / 8;
+    c.fillStyle = '#fff'; c.fillRect(ox, oy, S, S);
+    c.drawImage(img, ox, oy, S, S);
+    const sm = G.filter(q => q[4]);
+    sm.forEach((q, j) => {
+      const st = j / sm.length * 2, L = Math.max(0, Math.min(1, (cyc - st) / 0.8)) * (cyc > 4.4 ? 1 - (cyc - 4.4) / 0.6 : 1);
+      if (L <= 0) return;
+      const [x, y, w, h, d] = q, X = ox + x * u, Y = oy + y * u, k = 240 / S;
+      if (d === 'd') { const len = h * u * L; c.fillStyle = '#fff'; c.fillRect(X, Y, w * u, len); c.drawImage(img, x * u * k, y * u * k, w * u * k, 1, X, Y, w * u, len); }
+      else { const len = w * u * L; c.fillStyle = '#fff'; c.fillRect(X, Y, len, h * u); c.drawImage(img, x * u * k, y * u * k, 1, h * u * k, X, Y, len, h * u); }
+    });
+    c.strokeStyle = '#a3a3a3'; c.lineWidth = 1;
+    G.forEach(([x, y, w, h]) => c.strokeRect(ox + x * u + .5, oy + y * u + .5, w * u - 1, h * u - 1));
+    c.fillStyle = '#0a1a2b'; c.font = `600 ${Math.max(8, u * 0.16)}px ui-monospace, monospace`; c.textBaseline = 'top';
+    G.forEach(([x, y, w, h, d], i) => c.fillText(`${i + 1}${d === 'd' ? '↓' : d === 'r' ? '→' : ''}`, ox + x * u + 4, oy + y * u + 4));
   };
 };
 
