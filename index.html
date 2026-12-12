@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、瑞士網格、文字堆疊</title>
-<meta name="description" content="Minz（千慈）做設計時寫的四個瀏覽器小工具：點陣圖樣、沿邊排字、瑞士網格海報、文字框堆疊。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷</title>
+<meta name="description" content="Minz（千慈）做設計時寫的四個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -199,12 +199,12 @@ a { color: inherit; }
       <div>
         <h1 id="intro-title">做海報、排版時用得到的四個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
-        <p class="lead">都在瀏覽器裡跑，打開網址就能用，做完匯出 SVG 帶回 Illustrator 繼續改。</p>
+        <p class="lead">都在瀏覽器裡跑，打開網址就能用。做完可以存 PNG，或匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
       <dl class="facts" aria-label="使用條件">
         <div><dt>費用</dt><dd>免費，不用註冊帳號</dd></div>
         <div><dt>裝置</dt><dd>電腦版 Chrome、Safari、Edge。手機可以瀏覽，但編輯需要滑鼠或觸控板</dd></div>
-        <div><dt>檔案</dt><dd>SVG 給 Illustrator 編輯，PNG 給社群或簡報</dd></div>
+        <div><dt>檔案</dt><dd>SVG 給 Illustrator 編輯，PNG 給社群或簡報，影片給 Reels、限動。哪支工具能出什麼格式，寫在各自的介紹裡</dd></div>
         <div><dt>存檔</dt><dd>存在你正在用的瀏覽器，不會上傳。換電腦或清除瀏覽器資料後就不見，重要的版本請匯出</dd></div>
       </dl>
     </section>
@@ -243,23 +243,9 @@ a { color: inherit; }
           <figure class="preview" data-preview="edge" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool">
-          <p class="tool-index" aria-hidden="true">03</p>
-          <article class="tool-body" aria-labelledby="t3">
-            <h3 id="t3"><a href="https://minz1209.github.io/Grid_Generator/">Grid Generator</a></h3>
-            <span class="zh">瑞士網格海報產生器</span>
-            <p>填好標題、日期、地點和三段內文，在八種瑞士風格的 A4 版型之間切換，也可以按「隨機排版」。欄數、邊距和字級都能調，網格線可以跟文字一起匯出。</p>
-            <dl class="spec">
-              <div><dt>適合</dt><dd>資訊量多的展覽、講座海報；先排出骨架再進 Illustrator 細修</dd></div>
-              <div><dt>匯出</dt><dd>SVG（A4，可選擇要不要包含網格線）</dd></div>
-            </dl>
-            <a class="btn" href="https://minz1209.github.io/Grid_Generator/">開啟 Grid Generator <span aria-hidden="true">→</span></a>
-          </article>
-          <figure class="preview" data-preview="grid" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
-        </li>
 
         <li class="tool">
-          <p class="tool-index" aria-hidden="true">04</p>
+          <p class="tool-index" aria-hidden="true">03</p>
           <article class="tool-body" aria-labelledby="t5">
             <h3 id="t5"><a href="https://minz1209.github.io/Type_Pile/">Type Pile</a></h3>
             <span class="zh">文字框堆疊</span>
@@ -271,6 +257,21 @@ a { color: inherit; }
             <a class="btn" href="https://minz1209.github.io/Type_Pile/">開啟 Type Pile <span aria-hidden="true">→</span></a>
           </article>
           <figure class="preview" data-preview="pile" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool">
+          <p class="tool-index" aria-hidden="true">04</p>
+          <article class="tool-body" aria-labelledby="t6">
+            <h3 id="t6"><a href="https://minz1209.github.io/Emoji_Brush/">Emoji Brush</a></h3>
+            <span class="zh">圖片筆刷</span>
+            <p>拿 emoji 或自己的 PNG 當筆刷，沿著筆畫一張張疊起來，畫出有厚度的立體字。可以自己畫，也可以打英文和數字自動生成，再一筆筆換筆刷、移動。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>活動海報的大標、社群貼文、繪製過程的短影片</dd></div>
+              <div><dt>匯出</dt><dd>PNG（1、2 倍，可透明背景）、影片（MP4 或 WebM，看瀏覽器）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Emoji_Brush/">開啟 Emoji Brush <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="brush" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
         </li>
 
         <li class="tool is-upcoming">
@@ -384,56 +385,6 @@ const PREVIEWS = {
     };
   },
 
-  // 03 網格：欄數一直換，標題和內文跟著吸到新的欄
-  grid(fig) {
-    const svg = fig.querySelector('svg');
-    const PX = 130, PY = 22, PW = 140, PH = 256, M = 10, G = 3;
-    svg.innerHTML = `<rect width="400" height="300" fill="#f7f4f0"/>
-      <rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="#fff" stroke="#ddd5ca"/>
-      <g class="cols"></g><g class="blocks"></g>`;
-    const colsG = svg.querySelector('.cols'), blocksG = svg.querySelector('.blocks');
-    const plans = [
-      { n: 6,  title: [0, 6], ty: .08, rows: 3, body: [[0, 2], [2, 2], [4, 2]], by: .62 },
-      { n: 8,  title: [2, 6], ty: .30, rows: 2, body: [[0, 2], [2, 3], [5, 3]], by: .70 },
-      { n: 12, title: [0, 9], ty: .58, rows: 3, body: [[0, 4], [4, 4], [8, 4]], by: .10 },
-      { n: 4,  title: [1, 3], ty: .12, rows: 4, body: [[0, 1], [1, 3]],         by: .66 },
-    ];
-    function geom(p) {
-      const cw = (PW - M * 2 - G * (p.n - 1)) / p.n;
-      const X = c => PX + M + c * (cw + G), Wd = k => k * cw + (k - 1) * G, th = 15;
-      const rects = [];
-      for (let r = 0; r < p.rows; r++) rects.push({ x: X(p.title[0]), y: PY + PH * p.ty + r * (th + 3), w: Wd(p.title[1]) * (r === p.rows - 1 ? .6 : 1), h: th, dark: 1 });
-      rects.push({ x: X(p.title[0]), y: PY + PH * p.ty + p.rows * (th + 3) + 4, w: Wd(p.title[1]), h: 1.5, dark: 1 });
-      p.body.forEach(([c, k]) => { for (let l = 0; l < 6; l++) rects.push({ x: X(c), y: PY + PH * p.by + l * 6, w: Wd(k) * (l === 5 ? .55 : 1), h: 2.4, dark: 0 }); });
-      const cols = [];
-      for (let c = 0; c < 12; c++) cols.push(c < p.n ? { x: X(c), w: cw, o: 1 } : { x: PX + PW - M, w: 0, o: 0 });
-      return { rects, cols };
-    }
-    const pad = (a, b) => { while (a.length < b.length) a.push({ ...a[a.length - 1], w: 0 }); };
-    const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-    function draw(g) {
-      colsG.replaceChildren(...g.cols.map(c => mk('rect', { x: c.x, y: PY + M, width: Math.max(0, c.w), height: PH - M * 2, fill: '#1b52dd', 'fill-opacity': .07 * c.o })));
-      blocksG.replaceChildren(...g.rects.filter(r => r.w > .5).map(r => mk('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: r.dark ? '#0a1a2b' : '#5a6470', 'fill-opacity': r.dark ? 1 : .7 })));
-    }
-    let idx = 0, cur = geom(plans[0]), from = null, to = null, t0 = 0, lastSwap = 0, hold = 2.2;
-    const row = fig.closest('.tool');
-    row.addEventListener('pointerenter', () => hold = 0.7);
-    row.addEventListener('pointerleave', () => hold = 2.2);
-    draw(cur);
-    return t => {
-      if (!lastSwap) lastSwap = t;
-      if (!from && t - lastSwap > hold) {
-        idx = (idx + 1) % plans.length; from = cur; to = geom(plans[idx]);
-        pad(from.rects, to.rects); pad(to.rects, from.rects); t0 = t;
-      }
-      if (from) {
-        const e = ease(Math.min(1, (t - t0) / 0.9));
-        const mix = (A, B) => A.map((a, i) => { const o = {}; for (const k in a) o[k] = a[k] + (B[i][k] - a[k]) * e; return o; });
-        draw({ rects: mix(from.rects, to.rects), cols: mix(from.cols, to.cols) });
-        if (e >= 1) { cur = to; from = null; lastSwap = t; }
-      }
-    };
-  },
 };
 
 // 04 文字堆疊：膠囊一個個掉下來疊好，停一下再重來
@@ -471,6 +422,43 @@ PREVIEWS.pile = function (fig) {
       g.setAttribute('transform', `translate(${p.x} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
       g.setAttribute('opacity', (u > 0 ? fade : 0).toFixed(2));
     });
+  };
+};
+
+// 04 圖片筆刷：一顆顆圓角方塊沿著 S 形疊上去，畫完停一下再重來
+PREVIEWS.brush = function (fig) {
+  const cv = fig.querySelector('canvas'), c = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  size(); addEventListener('resize', size);
+  // 一個「S」的骨架（0–1 座標），沿線每隔一小段蓋一顆
+  const arc = (cx, cy, rx, ry, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  // 跟工具裡「S」一樣的骨架，放進畫面中間
+  const path = [...arc(.3, .25, .28, .25, -15, -270, 60), ...arc(.3, .75, .3, .25, -90, 165, 60)].map(([u, v]) => [0.5 + (u - 0.3) * 0.42, 0.15 + v * 0.7]);
+  const tile = document.createElement('canvas'); tile.width = tile.height = 64;
+  const tx = tile.getContext('2d');
+  tx.fillStyle = '#1b52dd'; tx.beginPath(); tx.roundRect(4, 4, 56, 56, 14); tx.fill();
+  tx.fillStyle = 'rgba(255,255,255,.35)'; tx.beginPath(); tx.roundRect(12, 10, 26, 10, 5); tx.fill();
+  tx.strokeStyle = '#0a1a2b'; tx.lineWidth = 2; tx.beginPath(); tx.roundRect(4, 4, 56, 56, 14); tx.stroke();
+  let speed = 1, clock = 0, lastT = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8);
+  row.addEventListener('pointerleave', () => speed = 1);
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 5, n = Math.floor(Math.min(1, cyc / 3) * path.length);
+    const fade = cyc > 4.4 ? 1 - (cyc - 4.4) / 0.6 : 1;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#f7f4f0'; c.fillRect(0, 0, W, H);
+    c.globalAlpha = fade;
+    const s = Math.min(W, H) * 0.16;
+    for (let i = 0; i < n; i++) {
+      const [x, y] = path[i];
+      c.filter = i < n - 1 ? `brightness(${0.78 + 0.22 * i / path.length})` : 'none';
+      c.drawImage(tile, x * W - s / 2, y * H - s / 2, s, s);
+    }
+    c.filter = 'none'; c.globalAlpha = 1;
   };
 };
 
