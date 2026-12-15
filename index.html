@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子</title>
-<meta name="description" content="Minz（千慈）做設計時寫的五個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼</title>
+<meta name="description" content="Minz（千慈）做設計時寫的六個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -184,6 +184,7 @@ a { color: inherit; }
   *, *::before, *::after { transition: none !important; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E8%B7%AF%E4%B8%8A%E6%92%BF%E5%88%B0%E5%A5%BD%E5%AD%97&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#tools">跳到工具清單</a>
@@ -197,13 +198,13 @@ a { color: inherit; }
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">做海報、排版時用得到的五個小工具</h1>
+        <h1 id="intro-title">做海報、排版時用得到的六個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
         <p class="lead">都在瀏覽器裡跑，打開網址就能用。做完可以存 PNG，或匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
       <dl class="facts" aria-label="使用條件">
         <div><dt>費用</dt><dd>免費，不用註冊帳號</dd></div>
-        <div><dt>裝置</dt><dd>電腦版 Chrome、Safari、Edge。手機可以瀏覽，但編輯需要滑鼠或觸控板</dd></div>
+        <div><dt>裝置</dt><dd>電腦版 Chrome、Safari、Edge。Found Type 手機也能用，其他工具編輯時需要滑鼠或觸控板</dd></div>
         <div><dt>檔案</dt><dd>SVG 給 Illustrator 編輯，PNG 給社群或簡報，影片給 Reels、限動。哪支工具能出什麼格式，寫在各自的介紹裡</dd></div>
         <div><dt>存檔</dt><dd>存在你正在用的瀏覽器，不會上傳。換電腦或清除瀏覽器資料後就不見，重要的版本請匯出</dd></div>
       </dl>
@@ -289,15 +290,30 @@ a { color: inherit; }
           <figure class="preview" data-preview="smear" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool is-upcoming">
+        <li class="tool">
           <p class="tool-index" aria-hidden="true">06</p>
+          <article class="tool-body" aria-labelledby="t8">
+            <h3 id="t8"><a href="https://minz1209.github.io/Found_Type/">Found Type</a></h3>
+            <span class="zh">撿字拼貼</span>
+            <p>拍下招牌、舊海報上的字，框起來收進自己的字庫，斜拍的可以拉正。打一句話，就用收來的字排成大小錯落的拼貼；還沒收到的字先用字型代打。手機也能用。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>社群貼文、詩句和標語海報、整理街上拍到的字</dd></div>
+              <div><dt>匯出</dt><dd>PNG（1、2 倍，可透明背景）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Found_Type/">開啟 Found Type <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="found" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool is-upcoming">
+          <p class="tool-index" aria-hidden="true">07</p>
           <article class="tool-body" aria-labelledby="t4">
             <h3 id="t4">下一支還在做</h3>
             <span class="zh">尚未開放</span>
             <p>做好會放在這裡。如果你有常做、但沒有順手工具的排版工作，可以到 itsminz.com 跟我說。</p>
             <p style="margin-top:var(--space-3)"><button class="btn" type="button" disabled>尚未開放</button></p>
           </article>
-          <div class="preview" aria-hidden="true">06</div>
+          <div class="preview" aria-hidden="true">07</div>
         </li>
       </ol>
     </section>
@@ -516,6 +532,38 @@ PREVIEWS.smear = function (fig) {
     G.forEach(([x, y, w, h]) => c.strokeRect(ox + x * u + .5, oy + y * u + .5, w * u - 1, h * u - 1));
     c.fillStyle = '#0a1a2b'; c.font = `600 ${Math.max(8, u * 0.16)}px ui-monospace, monospace`; c.textBaseline = 'top';
     G.forEach(([x, y, w, h, d], i) => c.fillText(`${i + 1}${d === 'd' ? '↓' : d === 'r' ? '→' : ''}`, ox + x * u + 4, oy + y * u + 4));
+  };
+};
+
+// 06 撿字拼貼：紙片一張張貼上去，貼滿後輪流換款
+PREVIEWS.found = function (fig) {
+  const svg = fig.querySelector('svg');
+  // 字、位置、寬高
+  const P = [['路', 62, 42, 84, 104], ['上', 146, 42, 70, 78], ['撿', 108, 146, 78, 112], ['到', 186, 120, 66, 92], ['好', 252, 120, 94, 84], ['字', 252, 204, 70, 62]];
+  const LOOKS = [['#2b3a5c', '#e3cfae'], ['#e3cfae', '#c8372b'], ['#b9ab94', '#1f2022'], ['#c93a4b', '#f3ece2'], ['#d8d3cf', '#26406b'], ['#f3ece2', '#1f2022']];
+  const FACES = ["'Noto Serif TC',serif", "'Noto Sans TC',sans-serif"];
+  svg.innerHTML = '<rect width="400" height="300" fill="#0b0b0c"/>' + P.map(([ch, , , w, h]) =>
+    `<g><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}"/><text text-anchor="middle" font-size="100" font-weight="900" transform="scale(${w * .0088} ${h * .0088})" y="37">${ch}</text></g>`).join('');
+  const gs = [...svg.querySelectorAll('g')], shown = [];
+  const dress = (i, n) => {
+    if (shown[i] === n) return; shown[i] = n;
+    const [bg, fg] = LOOKS[(i + n * 5) % LOOKS.length], [r, t] = gs[i].children;
+    r.setAttribute('fill', bg); t.setAttribute('fill', fg); t.setAttribute('font-family', FACES[(i + n) % 2]);
+  };
+  let speed = 1, clock = reduceMotion ? 3 : 0, lastT = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8);
+  row.addEventListener('pointerleave', () => speed = 1);
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 8, fade = cyc > 7.5 ? 1 - (cyc - 7.5) / .5 : 1;
+    gs.forEach((g, i) => {
+      const [, x, y, w, h] = P[i], u = Math.min(1, Math.max(0, (cyc - i * .3) / .28)), e = 1 - (1 - u) ** 3;
+      dress(i, Math.max(0, Math.floor((cyc - 3 - i * .22) / 1.5) + 1)); // 3 秒後每 1.5 秒換一款
+      g.setAttribute('transform', `translate(${x + w / 2} ${y + h / 2}) rotate(${((1 - e) * (i % 2 ? 14 : -14)).toFixed(1)}) scale(${(1.35 - .35 * e).toFixed(3)})`);
+      g.setAttribute('opacity', (Math.min(1, u * 3) * fade).toFixed(2));
+    });
   };
 };
 
