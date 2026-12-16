@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶、照片打洞</title>
-<meta name="description" content="Minz（千慈）做設計時寫的八個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶、照片打洞。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶、照片打洞、起霧玻璃</title>
+<meta name="description" content="Minz（千慈）做設計時寫的九個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶、照片打洞、起霧玻璃。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +198,7 @@ a { color: inherit; }
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">做海報、排版時用得到的八個小工具</h1>
+        <h1 id="intro-title">做海報、排版時用得到的九個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
         <p class="lead">都在瀏覽器裡跑，打開網址就能用。做完可以存 PNG，或匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
@@ -335,15 +335,30 @@ a { color: inherit; }
           <figure class="preview" data-preview="punch" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool is-upcoming">
+        <li class="tool">
           <p class="tool-index" aria-hidden="true">09</p>
+          <article class="tool-body" aria-labelledby="t11">
+            <h3 id="t11"><a href="https://minz1209.github.io/Fog_Glass/">Fog Glass</a></h3>
+            <span class="zh">起霧玻璃</span>
+            <p>照片放在後面，前面蓋一層起霧的玻璃。用滑鼠擦開、寫字，水會從筆劃往下滴。可以調成浴室水珠、雨天車窗，或沒有水珠的柔霧和布紋。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>活動海報、專輯封面、書封，Reels 開場</dd></div>
+              <div><dt>匯出</dt><dd>PNG、影片（MP4 或 WebM，看瀏覽器）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Fog_Glass/">開啟 Fog Glass <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="fog" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool is-upcoming">
+          <p class="tool-index" aria-hidden="true">10</p>
           <article class="tool-body" aria-labelledby="t4">
             <h3 id="t4">下一支還在做</h3>
             <span class="zh">尚未開放</span>
             <p>做好會放在這裡。如果你有常做、但沒有順手工具的排版工作，可以到 itsminz.com 跟我說。</p>
             <p style="margin-top:var(--space-3)"><button class="btn" type="button" disabled>尚未開放</button></p>
           </article>
-          <div class="preview" aria-hidden="true">09</div>
+          <div class="preview" aria-hidden="true">10</div>
         </li>
       </ol>
     </section>
@@ -685,6 +700,51 @@ PREVIEWS.punch = function (fig) {
       c.save(); c.translate(p.x + (p.tx - p.x) * m, p.y + (p.ty - p.y) * m); const z = 1 + Math.sin(Math.min(1, go / .3) * Math.PI) * .12; c.scale(z, z);
       c.beginPath(); c.arc(0, 0, R, 0, 7); c.clip(); c.drawImage(sc, (p.x - R) * 3, (p.y - R) * 3, R * 6, R * 6, -R, -R, R * 2, R * 2); c.restore();
     });
+  };
+};
+
+// 09 起霧玻璃：後面是夜景，前面一層霧，手指寫 hi，水往下滴，再慢慢起霧
+PREVIEWS.fog = function (fig) {
+  const cv = fig.querySelector('canvas'), c = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, seed = 9;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  size(); addEventListener('resize', size);
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+  const make = (w, h) => { const o = document.createElement('canvas'); o.width = w; o.height = h; return [o, o.getContext('2d')]; };
+  // 夜景（邏輯 400×300，2 倍）
+  const [scene, s] = make(800, 600); s.scale(2, 2);
+  const g = s.createLinearGradient(0, 0, 0, 230); [[0, '#24345f'], [.5, '#8a5f8e'], [.85, '#f0946b'], [1, '#fbd08a']].forEach(q => g.addColorStop(...q)); s.fillStyle = g; s.fillRect(0, 0, 400, 300);
+  for (let j = 0; j < 2; j++) for (let x = -10; x < 400;) { const w = 34 + rnd() * 34, y = 95 + j * 45 + rnd() * 60; s.fillStyle = ['#5b4470', '#2a2747'][j]; s.fillRect(x, y, w + 1, 300); for (let a = x + 5; a < x + w - 6; a += 9) for (let b = y + 7; b < 290; b += 12) if (rnd() < .25 + j * .3) { s.fillStyle = pick(['#ffd98a', '#ffb75e', '#fff1c9', '#ff7a5a', '#8fdcea']); s.fillRect(a, b, 5, 7); } x += w; }
+  [[40, 150, 26, 74, '#e8384f'], [290, 165, 66, 26, '#19b5a5'], [180, 205, 60, 24, '#ffcf3f']].forEach(([a, b, w, h, col]) => { s.fillStyle = col; s.fillRect(a, b, w, h); });
+  // 霧：把夜景縮很小再放大就模糊了，蓋一層白，再灑水珠
+  const [tiny, q] = make(20, 15); q.imageSmoothingQuality = 'high'; q.drawImage(scene, 0, 0, 20, 15);
+  const [fog, f] = make(800, 600); f.imageSmoothingQuality = 'high'; f.drawImage(tiny, 0, 0, 800, 600); f.fillStyle = 'rgba(222,231,240,.45)'; f.fillRect(0, 0, 800, 600);
+  for (let i = 0; i < 2600; i++) { const x = rnd() * 800, y = rnd() * 600, r = 1 + Math.pow(rnd(), 7) * 9; f.fillStyle = 'rgba(40,44,80,.34)'; f.beginPath(); f.ellipse(x, y, r, r * 1.1, 0, 0, 7); f.fill(); f.fillStyle = 'rgba(255,255,255,.6)'; f.beginPath(); f.arc(x - r * .3, y - r * .4, r * .32, 0, 7); f.fill(); }
+  const [layer, l] = make(800, 600);
+  // 手寫 hi 的筆劃（邏輯座標），依序寫
+  const curve = (p, n = 26) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); });
+  const LINES = [curve([[112, 62], [116, 110], [108, 160], [110, 212]]), curve([[110, 168], [128, 118], [190, 112], [190, 212]]), curve([[252, 128], [248, 160], [248, 190], [262, 210]], 18), curve([[250, 84], [251, 85], [252, 85], [253, 86]], 4)];
+  const total = LINES.reduce((a, b) => a + b.length, 0), DRIPS = [[110, 214, 62, 2.2], [190, 214, 40, 2.7], [260, 211, 56, 3.2]];
+  let speed = 1, clock = 0, lastT = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8); row.addEventListener('pointerleave', () => speed = 1);
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 8, back = Math.max(0, (cyc - 6.6) / 1.4);
+    l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = 'copy'; l.drawImage(fog, 0, 0); l.globalCompositeOperation = 'destination-out'; l.scale(2, 2); l.lineCap = l.lineJoin = 'round';
+    const beads = [];
+    [[25, .35], [21, .6], [17, 1]].forEach(([w, a]) => {
+      l.globalAlpha = a; l.lineWidth = w; let left = Math.min(1, cyc / 2.4) * total;
+      LINES.forEach(P => { const n = Math.min(P.length, Math.floor(left)); left -= P.length; if (n < 2) return; l.beginPath(); P.slice(0, n).forEach((p, i) => i ? l.lineTo(...p) : l.moveTo(...p)); l.stroke(); });
+      DRIPS.forEach(([x, y, len, at], i) => { const p = Math.min(1, Math.max(0, (cyc - at) / 2.4)); if (!p) return; const d = len * (p + .05 * Math.sin(p * 9) * (1 - p)); l.lineWidth = w * .3; l.beginPath(); l.moveTo(x, y); l.lineTo(x + Math.sin(d / 9 + i), y + d); l.stroke(); if (a === 1) beads.push([x + Math.sin(d / 9 + i), y + d]); });
+    });
+    l.globalAlpha = 1;
+    const k = Math.max(W / 400, H / 300);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.translate((W - 400 * k) / 2, (H - 300 * k) / 2); c.scale(k, k);
+    c.drawImage(scene, 0, 0, 400, 300); c.drawImage(layer, 0, 0, 400, 300);
+    beads.forEach(([x, y]) => { const b = c.createLinearGradient(0, y - 5, 0, y + 6); b.addColorStop(0, '#2b2a4c'); b.addColorStop(1, '#ffc58a'); c.fillStyle = b; c.beginPath(); c.ellipse(x, y, 4, 5.6, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(x - 1.2, y - 2, 1.1, 0, 7); c.fill(); });
+    if (back) { c.globalAlpha = Math.min(1, back); c.drawImage(fog, 0, 0, 400, 300); c.globalAlpha = 1; }
   };
 };
 
