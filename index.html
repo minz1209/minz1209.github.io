@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶</title>
-<meta name="description" content="Minz（千慈）做設計時寫的七個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶、照片打洞</title>
+<meta name="description" content="Minz（千慈）做設計時寫的八個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶、照片打洞。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +198,7 @@ a { color: inherit; }
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">做海報、排版時用得到的七個小工具</h1>
+        <h1 id="intro-title">做海報、排版時用得到的八個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
         <p class="lead">都在瀏覽器裡跑，打開網址就能用。做完可以存 PNG，或匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
@@ -320,15 +320,30 @@ a { color: inherit; }
           <figure class="preview" data-preview="ribbon" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool is-upcoming">
+        <li class="tool">
           <p class="tool-index" aria-hidden="true">08</p>
+          <article class="tool-body" aria-labelledby="t10">
+            <h3 id="t10"><a href="https://minz1209.github.io/Photo_Punch/">Photo Punch</a></h3>
+            <span class="zh">照片打洞</span>
+            <p>在照片上打洞，挖下來的圓片跑到旁邊的色塊上，可以散開、聚成一團，或掉下來堆著。也可以反過來，讓色塊開洞透出照片。色塊的顏色從照片裡取。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>社群貼文、活動海報，旅行或作品照片的封面</dd></div>
+              <div><dt>匯出</dt><dd>PNG、SVG、影片（MP4 或 WebM，看瀏覽器）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Photo_Punch/">開啟 Photo Punch <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="punch" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool is-upcoming">
+          <p class="tool-index" aria-hidden="true">09</p>
           <article class="tool-body" aria-labelledby="t4">
             <h3 id="t4">下一支還在做</h3>
             <span class="zh">尚未開放</span>
             <p>做好會放在這裡。如果你有常做、但沒有順手工具的排版工作，可以到 itsminz.com 跟我說。</p>
             <p style="margin-top:var(--space-3)"><button class="btn" type="button" disabled>尚未開放</button></p>
           </article>
-          <div class="preview" aria-hidden="true">08</div>
+          <div class="preview" aria-hidden="true">09</div>
         </li>
       </ol>
     </section>
@@ -628,6 +643,48 @@ PREVIEWS.ribbon = function (fig) {
     band(A.slice(0, Math.min(N, n) + 1), '#0a1a2b', false, n >= N); letters(false);
     if (n > N + 4) { band(B.slice(0, n - N + 1), '#1b52dd', true, false); letters(true); }
     c.globalAlpha = 1;
+  };
+};
+
+// 08 照片打洞：上面的風景一個一個被打洞，圓片飛到下面聚成一團
+PREVIEWS.punch = function (fig) {
+  const cv = fig.querySelector('canvas'), c = cv.getContext('2d'), RED = '#ef502f';
+  let W = 0, H = 0, dpr = 1, seed = 5;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  size(); addEventListener('resize', size);
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // 風景先畫在另一張畫布（邏輯 400×165，3 倍解析度）
+  const PH = 165, sc = document.createElement('canvas'); sc.width = 1200; sc.height = PH * 3;
+  const s = sc.getContext('2d'); s.scale(3, 3);
+  const g = s.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, '#86aecb'); g.addColorStop(1, '#dde7e6'); s.fillStyle = g; s.fillRect(0, 0, 400, PH);
+  [['#8ba6ae', 50, 12], ['#5f8577', 60, 8]].forEach(([col, y, a], j) => { s.fillStyle = col; s.beginPath(); s.moveTo(0, PH); for (let i = 0; i <= 400; i += 4) s.lineTo(i, y - a * Math.sin(i / (52 - j * 14) + j * 2)); s.lineTo(400, PH); s.fill(); });
+  s.fillStyle = '#4d7a3d'; s.fillRect(0, 64, 400, PH);
+  const greens = ['#a9bd6a', '#86a653', '#3f6d35', '#2a5130', '#6b9449'];
+  for (let i = 0; i < 2200; i++) { const d = i / 2200, x = rnd() * 400, y = 64 + d * 115, l = 3 + d * 16; s.strokeStyle = greens[Math.floor(rnd() * 5)]; s.lineWidth = .4 + d * .7; s.beginPath(); s.moveTo(x, y); s.lineTo(x + (rnd() - .5) * l * .7, y - l); s.stroke(); }
+  for (let i = 0; i < 60; i++) { const d = i / 60, x = rnd() * 400, y = 72 + d * 88, r = 1 + d * 6; s.fillStyle = i % 3 ? '#dc3220' : '#b81f18'; s.beginPath(); s.ellipse(x, y, r, r * .72, rnd(), 0, 7); s.fill(); }
+  const R = 12.5, n = 18, P = [];
+  while (P.length < n) {   // 洞彼此離遠一點
+    let b = null, bs = -1; for (let k = 0; k < 20; k++) { const x = 18 + rnd() * 364, y = 18 + rnd() * (PH - 36), q = Math.min(999, ...P.map(p => Math.hypot(p.x - x, p.y - y))); if (q > bs) { bs = q; b = { x, y }; } }
+    const a = rnd() * 6.283, q = Math.pow(rnd(), .7) * 46 * (rnd() < .15 ? 1.6 : 1); P.push({ ...b, tx: 200 + Math.cos(a) * q * 1.7, ty: 232 + Math.sin(a) * q * .75 });
+  }
+  let speed = 1, clock = 0, lastT = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8); row.addEventListener('pointerleave', () => speed = 1);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 7.5, k = Math.max(W / 400, H / 300);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = RED; c.fillRect(0, 0, W, H);
+    c.translate((W - 400 * k) / 2, (H - 300 * k) / 2); c.scale(k, k); c.drawImage(sc, 0, 0, 400, PH);
+    // 打洞、停一下，最後圓片照原路飛回去
+    const st = P.map((p, i) => { const go = Math.min(1, Math.max(0, (cyc - .2 - i * .15) / .9)), home = Math.min(1, Math.max(0, (cyc - 6 - i * .03) / .8)); return { go, home, m: ease(go) * (1 - ease(home)) }; });
+    c.fillStyle = RED; P.forEach((p, i) => { if (st[i].go > 0 && st[i].home < 1) { c.beginPath(); c.arc(p.x, p.y, R, 0, 7); c.fill(); } });
+    P.forEach((p, i) => {
+      const { go, home, m } = st[i]; if (go <= 0 || home >= 1) return;
+      c.save(); c.translate(p.x + (p.tx - p.x) * m, p.y + (p.ty - p.y) * m); const z = 1 + Math.sin(Math.min(1, go / .3) * Math.PI) * .12; c.scale(z, z);
+      c.beginPath(); c.arc(0, 0, R, 0, 7); c.clip(); c.drawImage(sc, (p.x - R) * 3, (p.y - R) * 3, R * 6, R * 6, -R, -R, R * 2, R * 2); c.restore();
+    });
   };
 };
 
