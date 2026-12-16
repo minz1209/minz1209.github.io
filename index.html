@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼</title>
-<meta name="description" content="Minz（千慈）做設計時寫的六個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
+<title>Minz 設計工具庫：點陣、沿邊排字、文字堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶</title>
+<meta name="description" content="Minz（千慈）做設計時寫的七個瀏覽器小工具：點陣圖樣、沿邊排字、文字框堆疊、圖片筆刷、拖影格子、撿字拼貼、文字緞帶。免費，不用註冊，可以匯出 SVG 回 Illustrator 改。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Archivo:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -198,7 +198,7 @@ a { color: inherit; }
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <h1 id="intro-title">做海報、排版時用得到的六個小工具</h1>
+        <h1 id="intro-title">做海報、排版時用得到的七個小工具</h1>
         <p class="lead">我是 Minz（千慈），一人工作室，接品牌設計和插畫案。這些工具是我自己做案子時寫的，現在開放給需要自己做活動海報、社群圖的設計師和小團隊。</p>
         <p class="lead">都在瀏覽器裡跑，打開網址就能用。做完可以存 PNG，或匯出 SVG 帶回 Illustrator 繼續改。</p>
       </div>
@@ -305,15 +305,30 @@ a { color: inherit; }
           <figure class="preview" data-preview="found" data-state="loading" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg><span class="preview-status"></span></figure>
         </li>
 
-        <li class="tool is-upcoming">
+        <li class="tool">
           <p class="tool-index" aria-hidden="true">07</p>
+          <article class="tool-body" aria-labelledby="t9">
+            <h3 id="t9"><a href="https://minz1209.github.io/Type_Ribbon/">Type Ribbon</a></h3>
+            <span class="zh">文字緞帶</span>
+            <p>畫一條線就變成緞帶，字沿著走。打得越多，緞帶長得越長，路徑不夠會自己往下繞。可以在任何地方對折，翻出背面的顏色，或剪成兩段各自擺。</p>
+            <dl class="spec">
+              <div><dt>適合</dt><dd>展覽、表演海報的主標，刊物跨頁，文字動態短片</dd></div>
+              <div><dt>匯出</dt><dd>SVG（文字已轉外框）、影片（MP4 或 WebM，看瀏覽器）</dd></div>
+            </dl>
+            <a class="btn" href="https://minz1209.github.io/Type_Ribbon/">開啟 Type Ribbon <span aria-hidden="true">→</span></a>
+          </article>
+          <figure class="preview" data-preview="ribbon" data-state="loading" aria-hidden="true"><canvas></canvas><span class="preview-status"></span></figure>
+        </li>
+
+        <li class="tool is-upcoming">
+          <p class="tool-index" aria-hidden="true">08</p>
           <article class="tool-body" aria-labelledby="t4">
             <h3 id="t4">下一支還在做</h3>
             <span class="zh">尚未開放</span>
             <p>做好會放在這裡。如果你有常做、但沒有順手工具的排版工作，可以到 itsminz.com 跟我說。</p>
             <p style="margin-top:var(--space-3)"><button class="btn" type="button" disabled>尚未開放</button></p>
           </article>
-          <div class="preview" aria-hidden="true">07</div>
+          <div class="preview" aria-hidden="true">08</div>
         </li>
       </ol>
     </section>
@@ -564,6 +579,55 @@ PREVIEWS.found = function (fig) {
       g.setAttribute('transform', `translate(${x + w / 2} ${y + h / 2}) rotate(${((1 - e) * (i % 2 ? 14 : -14)).toFixed(1)}) scale(${(1.35 - .35 * e).toFixed(3)})`);
       g.setAttribute('opacity', (Math.min(1, u * 3) * fade).toFixed(2));
     });
+  };
+};
+
+// 07 文字緞帶：往右長，在右上角對折一次翻成藍色，再繞下來
+PREVIEWS.ribbon = function (fig) {
+  const cv = fig.querySelector('canvas'), c = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  size(); addEventListener('resize', size);
+  // 邏輯座標 400×300、緞帶寬 40、每 4 單位一個取樣點 [x, y, 角度]；N 是折點的編號
+  const w = 40, N = 64, A = [], B = [], k = w / 2 / Math.tan(Math.PI / 3);
+  for (let i = 0; i <= N; i++) A.push([62 + 4 * i, 62, 0]);
+  let x = 318, y = 62, a = Math.PI * 2 / 3;
+  const go = (n, turn) => { for (let i = 0; i < n; i++) { B.push([x, y, a]); x += 4 * Math.cos(a); y += 4 * Math.sin(a); a += turn; } };
+  go(16, 0); go(16, .05); go(34, -.1); go(27, 0); B.push([x, y, a]);
+  const total = N + B.length - 1, text = 'KEEP TYPING AND THE RIBBON GROWS ';
+  let speed = 1, clock = 0, lastT = null;
+  const row = fig.closest('.tool');
+  row.addEventListener('pointerenter', () => speed = 1.8);
+  row.addEventListener('pointerleave', () => speed = 1);
+  const side = (p, d, along = 0) => [p[0] - Math.sin(p[2]) * d + Math.cos(p[2]) * along, p[1] + Math.cos(p[2]) * d + Math.sin(p[2]) * along];
+  // 折線兩端一前一後差 k，所以折點那端的左右兩邊要各自增減
+  const band = (P, color, foldStart, foldEnd) => {
+    const edge = sg => P.map((p, i) => side(p, sg * w / 2, i === 0 && foldStart ? -sg * k : i === P.length - 1 && foldEnd ? sg * k : 0))
+      .filter((_, i) => !(foldStart && sg < 0 && i > 0 && i < 4) && !(foldEnd && sg < 0 && i < P.length - 1 && i > P.length - 5));
+    c.fillStyle = color; c.beginPath(); [...edge(-1), ...edge(1).reverse()].forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fill();
+  };
+  return t => {
+    if (lastT == null) lastT = t;
+    clock += (t - lastT) * speed; lastT = t;
+    const cyc = clock % 7, u = Math.min(1, cyc / 4.6), n = Math.max(4, Math.round(total * (1 - Math.pow(1 - u, 1.6))));
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalAlpha = 1; c.fillStyle = '#f7f4f0'; c.fillRect(0, 0, W, H);
+    const s = Math.min(W / 400, H / 300); c.translate((W - 400 * s) / 2, (H - 300 * s) / 2); c.scale(s, s);
+    c.globalAlpha = cyc > 6.4 ? 1 - (cyc - 6.4) / .6 : 1;
+    c.font = "800 25px 'Bricolage Grotesque', sans-serif"; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    const letters = back => {
+      c.fillStyle = '#fff'; let d = 12, j = 0;
+      while (j < 200) {
+        const ch = text[j % text.length], adv = ch === ' ' ? 8 : c.measureText(ch).width + 1.5;
+        if (d < N * 4 && d + adv > N * 4 - 30) { d = N * 4 + 14; continue; }   // 折線附近不放字
+        if (d + adv > n * 4 - 5) break;
+        const m = (d + adv / 2) / 4, i = Math.floor(m), f = m - i;
+        if (back === i >= N) { const P = i >= N ? B : A, p0 = P[i >= N ? i - N : i], p1 = P[(i >= N ? i - N : i) + 1] || p0, p = p0.map((v, z) => v + (p1[z] - v) * f), q = side(p, 8.8); c.save(); c.translate(q[0], q[1]); c.rotate(p[2]); c.fillText(ch, 0, 0); c.restore(); }
+        d += adv; j++;
+      }
+    };
+    band(A.slice(0, Math.min(N, n) + 1), '#0a1a2b', false, n >= N); letters(false);
+    if (n > N + 4) { band(B.slice(0, n - N + 1), '#1b52dd', true, false); letters(true); }
+    c.globalAlpha = 1;
   };
 };
 
