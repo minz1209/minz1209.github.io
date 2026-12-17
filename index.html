@@ -719,7 +719,20 @@ PREVIEWS.fog = function (fig) {
   // 霧：把夜景縮很小再放大就模糊了，蓋一層白，再灑水珠
   const [tiny, q] = make(20, 15); q.imageSmoothingQuality = 'high'; q.drawImage(scene, 0, 0, 20, 15);
   const [fog, f] = make(800, 600); f.imageSmoothingQuality = 'high'; f.drawImage(tiny, 0, 0, 800, 600); f.fillStyle = 'rgba(222,231,240,.45)'; f.fillRect(0, 0, 800, 600);
-  for (let i = 0; i < 2600; i++) { const x = rnd() * 800, y = rnd() * 600, r = 1 + Math.pow(rnd(), 7) * 9; f.fillStyle = 'rgba(40,44,80,.34)'; f.beginPath(); f.ellipse(x, y, r, r * 1.1, 0, 0, 7); f.fill(); f.fillStyle = 'rgba(255,255,255,.6)'; f.beginPath(); f.arc(x - r * .3, y - r * .4, r * .32, 0, 7); f.fill(); }
+  // 水珠像小凸透鏡：裡面畫上下顛倒、縮小的夜景，再壓一圈暗邊和一小道反光；大的先放，小的補空隙
+  const drops = [];
+  for (let i = 0; i < 5200; i++) {
+    const p = i / 5200, r = i < 14 ? 10 + rnd() * 7 : i < 220 ? 4.5 + rnd() * 4 : 1.2 + rnd() * 2.6 * (1 - p * .5), x = rnd() * 800, y = rnd() * 600;
+    if (drops.some(d => (d[0] - x) ** 2 + (d[1] - y) ** 2 < (d[2] + r) ** 2 * 1.04)) continue;
+    drops.push([x, y, r]);
+    if (r < 4.5) { f.fillStyle = 'rgba(60,56,100,.3)'; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill(); f.fillStyle = 'rgba(255,240,225,.5)'; f.beginPath(); f.arc(x, y + r * .45, r * .42, 0, 7); f.fill(); continue; }
+    f.save(); f.fillStyle = 'rgba(20,20,50,.2)'; f.beginPath(); f.ellipse(x + 1, y + 3, r, r * 1.08, 0, 0, 7); f.fill();
+    f.beginPath(); f.ellipse(x, y, r * (.9 + rnd() * .15), r * 1.06, rnd() * 3, 0, 7); f.clip();
+    f.translate(x, y); f.scale(-1, -1); const k = r / 130; f.globalAlpha = .82; f.drawImage(scene, -x * k, -y * k, 800 * k, 600 * k); f.globalAlpha = 1; f.scale(-1, -1);
+    const w = f.createLinearGradient(0, -r, 0, r); w.addColorStop(.35, 'rgba(214,190,226,.12)'); w.addColorStop(1, 'rgba(255,214,190,.6)'); f.fillStyle = w; f.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+    const e = f.createRadialGradient(0, r * .12, r * .45, 0, 0, r * 1.08); e.addColorStop(0, 'rgba(20,18,48,0)'); e.addColorStop(1, 'rgba(20,18,48,.42)'); f.fillStyle = e; f.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+    f.fillStyle = 'rgba(255,255,255,.75)'; f.beginPath(); f.ellipse(-r * .3, -r * .45, r * .2, r * .08, -.5, 0, 7); f.fill(); f.restore();
+  }
   const [layer, l] = make(800, 600);
   // 手寫 hi 的筆劃（邏輯座標），依序寫
   const curve = (p, n = 26) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); });
